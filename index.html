@@ -14,8 +14,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css" />
-    <script defer src="script.js"></script>
+    <link rel="stylesheet" href="style.css?v=27a" />
+    <script defer src="script.js?v=27a"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Đi đến nội dung</a>
@@ -134,8 +134,10 @@
     <dialog id="story" aria-label="Nhìn lại chặng đường đã qua và chào năm mới">
       <div class="frames" aria-hidden="true"></div>
       <canvas aria-hidden="true"></canvas>
+      <audio preload="none" src="assets/giao-thua.m4a"></audio>
       <div class="story-top">
         <span>HẾT XẨY CẦN THƠ</span>
+        <button type="button" data-sound aria-pressed="true">Tắt nhạc</button>
         <button type="button" data-close aria-label="Đóng trình chiếu">✕</button>
       </div>
       <div class="memories">
