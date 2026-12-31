@@ -101,8 +101,134 @@ h1,h2{font-family:'Be Vietnam Pro',sans-serif}
 .lightbox figure{margin:0;max-width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center;gap:13px}
 .lightbox img{max-width:100%;max-height:calc(100dvh - 100px);object-fit:contain}
 .lightbox figcaption{font-size:13px;font-weight:700}
-.confetti{position:fixed;z-index:90;top:-20px;width:9px;height:16px;pointer-events:none;animation:fall var(--duration) linear forwards;left:var(--left);background:var(--color);transform:rotate(var(--rotate));border-radius:2px}
-@keyframes fall{to{top:110vh;transform:translateX(var(--drift)) rotate(780deg);opacity:0}}
+body:has(dialog[open]){overflow:hidden}
+.hero h1{font-size:clamp(58px,6.4vw,108px);letter-spacing:-.055em;line-height:1.16}
+.hero-actions .button{border-radius:32px;gap:15px}
+.hero-content{animation:arrive .85s ease-out}
+.hero-photo{animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.09)}}
+@keyframes arrive{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+#story{
+  position:fixed;
+  inset:0;
+  margin:0;
+  padding:0;
+  border:0;
+  width:100%;
+  height:100dvh;
+  max-width:none;
+  max-height:none;
+  overflow:hidden;
+  color:var(--paper);
+  background:radial-gradient(ellipse at bottom,#451736, #180d22 52%,#080510);
+}
+#story::backdrop{background:#090610}
+#story[open]{display:grid;place-items:center}
+#story button{
+  padding:11px 17px;
+  color:inherit;
+  font-size:14px;
+  font-weight:700;
+  background:#180d22a6;
+  border:1px solid #ffffff55;
+  border-radius:32px;
+  cursor:pointer;
+}
+#story button:hover,#story button:focus-visible,.controls button:last-child{
+  background:var(--gold);
+  color:var(--ink);
+}
+.story-top{
+  position:absolute;
+  inset: max(18px,env(safe-area-inset-top)) 5% auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-weight:800;
+  font-size:12px;
+  letter-spacing:.18em;
+  z-index:2;
+}
+#story .story-top button{width:44px;height:44px;padding:0;font-size:18px}
+.frames,.frames div,.frames::after,#story canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+.frames div{
+  background:var(--photo) center / contain no-repeat;
+  animation:fade-in .65s ease-out,drift 5s linear both;
+}
+.frames::after{
+  content:'';
+  background:linear-gradient(#09051099,transparent 18%,transparent 55%,#0d0614f7);
+}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+.memories,.count,.greeting{position:relative;text-align:center;width:min(92%,950px)}
+.memories{align-self:end;padding-bottom:max(5vh,env(safe-area-inset-bottom))}
+.timeline{display:flex;gap:6px;width:min(90%,410px);margin:auto}
+.timeline i{height:3px;flex:1;background:#ffffff54;border-radius:3px}
+.timeline .lit{background:var(--gold);box-shadow:0 0 10px #ffc97788}
+.memories h2{
+  font-size:clamp(21px,3vw,40px);
+  letter-spacing:-.035em;
+  margin:18px auto 24px;
+  text-shadow:0 2px 16px #08020f;
+  text-wrap:balance;
+}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.count p,.greeting h2{font:800 clamp(23px,4.6vw,65px)/1.3 'Be Vietnam Pro',sans-serif;letter-spacing:-.045em;margin:0}
+#story strong{
+  font:900 min(36vw,32vh)/1.2 'Be Vietnam Pro',sans-serif;
+  color:var(--gold);
+  display:block;
+  text-shadow:0 0 65px #ff9b4666;
+  letter-spacing:-.06em;
+}
+#story .greeting strong{font-size:min(30vw,27vh,235px)}
+.greeting{animation:arrive 1s ease-out;text-shadow:0 2px 15px #080510}
+.greeting p{max-width:570px;margin:16px auto 30px;line-height:1.8;font-size:clamp(15px,2vw,19px);text-wrap:pretty}
+@media(max-aspect-ratio:1/1){
+  .frames div::before{
+    content:'';
+    position:absolute;
+    inset:-24px;
+    background:var(--photo) center / cover;
+    filter:blur(25px) brightness(.42);
+    z-index:-1;
+  }
+  .frames div{background:none}
+  .frames div::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:var(--photo) center 37% / 100% auto no-repeat;
+  }
+  .frames::after{background:linear-gradient(#10061688,transparent 23%,transparent 46%,#100616 73%)}
+  .memories{padding-bottom:max(7vh,env(safe-area-inset-bottom))}
+  #story .controls button{font-size:12px;padding:12px 10px}
+  .controls{gap:6px}
+}
+@media(max-width:620px){
+  .hero-wash{background:linear-gradient(0deg,#130919f7, #16091b99 59%,#15091855)}
+  .hero #hero-title{font-size:9.65vw;line-height:1.2;letter-spacing:-.05em}
+  .hero-actions{flex-wrap:wrap;gap:18px}
+  .hero-pretitle{margin-top:24px}
+  .hero{height:auto;min-height:max(680px,100svh);max-height:none;padding:100px 0 80px}
+  .hero-content{padding-top:0}
+  .hero-description{margin-bottom:0}
+  .hero-actions .button{gap:10px;font-size:clamp(10px,3vw,13px)}
+}
+@media(max-height:520px){
+  .story-top span{display:none}
+  .story-top{justify-content:end}
+  #story .greeting strong{font-size:20vh}
+  .greeting p{font-size:13px;margin:8px auto 14px}
+  .memories h2{margin:8px auto;font-size:18px}
+}
 .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
 .reveal.is-visible{opacity:1;transform:translateY(0)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:4px}
